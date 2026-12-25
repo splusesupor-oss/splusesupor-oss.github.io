@@ -141,17 +141,19 @@
       هنوز نظری ثبت نشده هنوز!<br />از صفحه‌ی اصلی یک نظر ثبت کن،<br />اینجا نمایش داده می‌شود ✨
     </div>
 
-    <p class="footer-note">نظرات در مرورگر شما ذخیره می‌شوند. برای دیدن همه‌ی نظرات از همان دستگاهی که در آن فورم پر شده، استفاده کنید.</p>
+    <p class="footer-note" id="footerNote">در حال بارگذاری نظرات...</p>
   </div>
 
   <script>
     (function(){
       "use strict";
+      var SUPABASE_URL = "https://jfnrrzeojspsckispnpx.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_eqmE20FOztCxOWQWyy3t6g_eK2Lj6ge";
       var list = document.getElementById("list");
       var emptyState = document.getElementById("emptyState");
       var totalCount = document.getElementById("totalCount");
+      var footerNote = document.getElementById("footerNote");
       var faDigits = "۰۱۲۳۴۵۶۷۸۹";
-      var arr = [];
 
       function faNum(n){
         return String(n).replace(/[0-9]/g, function(d){ return faDigits[+d]; });
@@ -175,21 +177,24 @@
         for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
         return s;
       }
-      function isEmpty(s){ return String(s == null ? "" : s).trim().length === 0; }
 
-      try { arr = JSON.parse(localStorage.getItem("روباه_reviews") || "[]"); } catch(e){ arr = []; }
-      if (!Array.isArray(arr)) arr = [];
-
-      /* sort newest first */
-      arr = arr.slice().sort(function(a, b){ return (new Date(b.date || 0)) - (new Date(a.date || 0)); });
-
-      totalCount.textContent = faNum(arr.length);
-
-      if (arr.length === 0){
-        emptyState.style.display = "block";
-      } else {
+      function render(rows, source){
+        rows = (rows || []).slice().sort(function(a, b){
+          return (new Date(b.date || 0)) - (new Date(a.date || 0));
+        });
+        totalCount.textContent = faNum(rows.length);
+        if (footerNote){
+          footerNote.textContent = source === "api"
+            ? "نظرات در یک پایگاه دادهٔ ابری (Supabase) ذخیره می‌شوند و در همهٔ دستگاه‌ها قابل مشاهده‌اند."
+            : "⚠️ اتصال به سرور برقرار نشد — نظراتِ ذخیره‌شده در مرورگر شما نمایش داده می‌شوند.";
+        }
+        if (rows.length === 0){
+          emptyState.style.display = "block";
+          list.innerHTML = "";
+          return;
+        }
         var html = "";
-        arr.forEach(function(r){
+        rows.forEach(function(r){
           var name = r && r.name ? String(r.name) : "بدون نام";
           var initial = name.trim().charAt(0) || "؟";
           var stars = starStr(r && r.rating);
@@ -212,7 +217,37 @@
             '</article>';
         });
         list.innerHTML = html;
+        emptyState.style.display = "none";
       }
+
+      function loadLocal(){
+        var arr = [];
+        try { arr = JSON.parse(localStorage.getItem("روباه_reviews") || "[]"); } catch(e){ arr = []; }
+        return Array.isArray(arr) ? arr : [];
+      }
+
+      function load(){
+        var headers = {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        };
+        fetch(SUPABASE_URL + "/rest/v1/reviews?select=id,name,rating,idea,created_at&order=created_at.desc&limit=200", { headers: headers })
+          .then(function(r){
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function(rows){
+            var mapped = (Array.isArray(rows) ? rows : []).map(function(row){
+              return { name: row.name || "", rating: row.rating || 0, idea: row.idea || "", date: row.created_at || "" };
+            });
+            render(mapped, "api");
+          })
+          .catch(function(){
+            render(loadLocal(), "local");
+          });
+      }
+
+      load();
     })();
   </script>
 </body>

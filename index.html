@@ -480,6 +480,22 @@
     return String(n).replace(/[0-9]/g, function(d){ return faDigits[+d]; });
   }
 
+  /* ---------- Supabase backend (shared across all devices) ---------- */
+  var SUPABASE_URL = "https://jfnrrzeojspsckispnpx.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_eqmE20FOztCxOWQWyy3t6g_eK2Lj6ge";
+  function saveReviewCloud(payload){
+    return fetch(SUPABASE_URL + "/rest/v1/reviews", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r; });
+  }
+
   /* ---------- theme ---------- */
   var themeBtn = document.getElementById("themeBtn");
   function savedTheme(){
@@ -556,7 +572,9 @@
     if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
+  var SUBMITTING = false;
   saveBtn.addEventListener("click", function(){
+    if (SUBMITTING) return;
     var name = nameInput.value.trim();
     if (!name){
       nameErr.textContent = "⚠️ لطفاً اسم یا آیدی یوزنیم خودت رو بنویس";
@@ -565,21 +583,34 @@
       nameInput.focus();
       return;
     }
-    try { localStorage.setItem("روباه_name", name); } catch(e){}
-    /* save the review to the local list so the admin panel can show it */
-    try {
-      var list = JSON.parse(localStorage.getItem("روباه_reviews") || "[]");
-      list.unshift({ name: name, rating: rating, idea: suggestionEl.value.trim(), date: new Date().toISOString() });
-      if (list.length > 200) list = list.slice(0, 200);
-      localStorage.setItem("روباه_reviews", JSON.stringify(list));
-    } catch(e){}
-    extra += 1;
-    statCount.textContent = "+" + faNum(statsBase + extra);
-    closeModal();
-    showToast("ok", "ممنون! نظرت ثبت شد ❤️");
-    suggestionEl.value = "";
-    rating = 0; hover = 0; paint();
-    suggestionEl.focus();
+    SUBMITTING = true;
+    var idea = suggestionEl.value.trim();
+    var payload = { name: name.slice(0, 60), rating: rating, idea: idea.slice(0, 1000) };
+    saveReviewCloud(payload).then(function(){
+      SUBMITTING = false;
+      try { localStorage.setItem("روباه_name", name); } catch(e){}
+      extra += 1;
+      statCount.textContent = "+" + faNum(statsBase + extra);
+      closeModal();
+      showToast("ok", "ممنون! نظرت ثبت شد ❤️");
+      suggestionEl.value = "";
+      rating = 0; hover = 0; paint();
+      suggestionEl.focus();
+    }).catch(function(){
+      SUBMITTING = false;
+      /* offline fallback: keep a local copy and warn the user */
+      try {
+        var list = JSON.parse(localStorage.getItem("روباه_reviews") || "[]");
+        list.unshift({ name: name, rating: rating, idea: idea, date: new Date().toISOString() });
+        if (list.length > 200) list = list.slice(0, 200);
+        localStorage.setItem("روباه_reviews", JSON.stringify(list));
+      } catch(e){}
+      try { localStorage.setItem("روباه_name", name); } catch(e){}
+      closeModal();
+      showToast("err", "⚠️ اتصال به سرور برقرار نشد — نظر در مرورگر ذخیره شد");
+      suggestionEl.value = "";
+      rating = 0; hover = 0; paint();
+    });
   });
 
   /* ---------- form ---------- */
