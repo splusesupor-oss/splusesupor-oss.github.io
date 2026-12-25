@@ -3,131 +3,486 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>سایت من</title>
+<title>روباها نظر | نظرات شما، مسیر بهتر ماست</title>
+<meta name="description" content="نظر خودت رو با ما به اشتراک بگذار!" />
+<link rel="icon" type="image/png" href="assets/fox-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, "Segoe UI", Tahoma, "Vazirmatn", sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-    color: #fff;
-    overflow: hidden;
+  :root{
+    --bg-1:#FDF1DC; --bg-2:#FAE0B4;
+    --card:#FFFEFB; --card-border:#F6E7CF;
+    --text:#472A12; --muted:#96714E; --faint:#B99C7E;
+    --input-bg:#FFFBF2; --input-border:#EEDCBF;
+    --star-on:#FFB020; --star-off:#EADCC4;
+    --btn-1:#FF8A3C; --btn-2:#FF6414; --btn-shadow:rgba(255,98,20,.42);
+    --accent:#FF7A2F;
+    --stats:#FFFDF4;
+    --shadow-card:0 22px 45px rgba(128,74,18,.18), 0 5px 14px rgba(128,74,18,.10);
+    --blur-blob:rgba(255,255,255,.55);
+    --dark-overlay:rgba(26,15,7,0);
   }
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: .5;
-    animation: float 9s ease-in-out infinite;
+  html.dark{
+    --bg-1:#221610; --bg-2:#17100b;
+    --card:#261a12; --card-border:#3a2a1d;
+    --text:#F6E7D0; --muted:#C6A87E; --faint:#8F7554;
+    --input-bg:#1d140e; --input-border:#3a2b1e;
+    --star-on:#FFC24D; --star-off:#3e2f22;
+    --stats:#2b1e14;
+    --shadow-card:0 24px 50px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.4);
+    --blur-blob:rgba(255,180,110,.12);
+    --dark-overlay:rgba(20,12,6,.42);
   }
-  .blob.a { width: 320px; height: 320px; background: #ff6ec4; top: -60px; right: -40px; }
-  .blob.b { width: 280px; height: 280px; background: #7873f5; bottom: -50px; left: -30px; animation-delay: -3s; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    50% { transform: translateY(-30px) translateX(20px); }
-  }
-  .card {
-    position: relative;
-    z-index: 2;
-    background: rgba(255,255,255,.12);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 24px;
-    padding: 48px 40px;
-    text-align: center;
-    max-width: 420px;
-    width: 90%;
-    box-shadow: 0 20px 50px rgba(0,0,0,.3);
-  }
-  .logo {
-    width: 64px; height: 64px;
-    margin: 0 auto 20px;
-    border-radius: 18px;
-    background: linear-gradient(135deg,#ff6ec4,#7873f5);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px;
-  }
-  h1 { font-size: 26px; margin-bottom: 12px; font-weight: 700; }
-  p.sub { font-size: 15px; line-height: 1.7; opacity: .9; margin-bottom: 28px; }
-  .btn {
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 700;
-    color: #6a11cb;
-    background: #fff;
-    padding: 14px 44px;
-    border-radius: 999px;
-    transition: transform .15s ease, box-shadow .15s ease;
-    box-shadow: 0 8px 20px rgba(0,0,0,.25);
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.3); }
-  .btn:active { transform: translateY(0); }
 
-  .welcome {
-    display: none;
-    animation: pop .4s ease;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    transition:background .35s ease,color .35s ease;
   }
-  .welcome.show { display: block; }
-  @keyframes pop {
-    from { opacity: 0; transform: scale(.85); }
-    to { opacity: 1; transform: scale(1); }
+  .heart{color:#FF5C7A}
+
+  /* ambient decorative blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85;z-index:0;pointer-events:none}
+  .blob.a{width:320px;height:320px;background:rgba(255,226,166,.7);top:-80px;right:-70px}
+  .blob.b{width:260px;height:260px;background:rgba(255,255,255,.5);bottom:28%;left:-90px}
+  body::before,body::after{
+    content:"✦";position:absolute;color:#F4B94A;opacity:.9;font-size:16px;z-index:0;pointer-events:none;
+    animation:twinkle 3.4s ease-in-out infinite;
   }
-  .welcome h2 { font-size: 24px; margin-bottom: 10px; }
-  .welcome p { font-size: 15px; opacity: .9; margin-bottom: 8px; }
-  .counter { font-size: 14px; opacity: .8; margin-top: 14px; }
-  .restart {
-    margin-top: 18px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,.5);
-    color: #fff;
-    padding: 8px 22px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
+  body::before{top:92px;right:12%;font-size:20px}
+  body::after{top:120px;left:9%;font-size:13px;animation-delay:1.2s}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+
+  main,.topbar,.forest,.footer{position:relative;z-index:1}
+
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+  /* top bar */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:860px;margin:0 auto;padding:18px 22px 0;
   }
-  .restart:hover { background: rgba(255,255,255,.15); }
+  .icon-btn{
+    width:48px;height:48px;border-radius:16px;border:1px solid var(--card-border);
+    background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    color:var(--text);box-shadow:0 4px 12px rgba(128,74,18,.12);
+    transition:transform .15s ease, box-shadow .15s ease, background .3s ease;
+  }
+  .icon-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(128,74,18,.18)}
+  .icon-btn:active{transform:translateY(0)}
+  .icon-btn svg{width:22px;height:22px}
+
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
+  .brand:hover .name{color:var(--accent)}
+  .brand img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(120,60,10,.25))}
+  .brand .name{font-size:19px;font-weight:800;line-height:1.3;color:var(--text);transition:color .2s ease}
+  .brand .sub{font-size:12px;color:var(--muted);font-weight:500}
+
+  .icon-sun{display:none}
+  html.dark .icon-sun{display:block}
+  html.dark .icon-moon{display:none}
+
+  /* menu overlay */
+  .menu-overlay{
+    position:fixed;inset:0;z-index:40;background:rgba(40,22,9,.45);backdrop-filter:blur(4px);
+    display:flex;justify-content:flex-start;align-items:flex-start;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .menu-overlay.open{opacity:1;pointer-events:auto}
+  .menu{
+    width:min(320px,85vw);min-height:100%;background:var(--card);
+    padding:26px 22px;display:flex;flex-direction:column;gap:6px;
+    transform:translateX(-100%);transition:transform .3s ease;
+    border-inline-start:1px solid var(--card-border);
+    box-shadow:20px 0 60px rgba(0,0,0,.25);
+  }
+  html[dir=rtl] .menu{transform:translateX(100%)}
+  .menu-overlay.open .menu{transform:translateX(0)}
+  .menu a{
+    display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+    font-weight:700;font-size:17px;padding:14px 14px;border-radius:14px;transition:background .2s ease;
+  }
+  .menu a:hover{background:var(--input-bg)}
+  .menu a small{color:var(--muted);font-weight:500;font-size:12px}
+
+  /* hero */
+  .hero{max-width:860px;margin:0 auto;padding:6px 18px 0;text-align:center}
+  .tagline h2{
+    font-size:clamp(23px,5.4vw,32px);font-weight:900;line-height:1.5;color:var(--text);
+    margin:26px auto 8px;max-width:640px;text-wrap:balance;
+  }
+  .tagline h2 .hl{color:var(--accent)}
+  .tagline p{font-size:15px;color:var(--muted);line-height:1.9;font-weight:500}
+  .tagline p .heart{font-size:14px}
+
+  .fox-stage{position:relative;display:block;margin:8px auto 0;width:min(250px,62%);z-index:3;pointer-events:none}
+  .fox-stage img{width:100%;display:block;filter:drop-shadow(0 16px 22px rgba(120,60,10,.22));animation:float 4.6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .float-heart{position:absolute;color:#FF6B87;animation:floatHeart 5.2s ease-in-out infinite;pointer-events:none}
+  .float-heart.h1{top:6%;right:6%;font-size:20px}
+  .float-heart.h2{top:24%;left:2%;font-size:16px;animation-delay:1.4s}
+  @keyframes floatHeart{0%,100%{transform:translateY(0) rotate(0deg);opacity:.85}50%{transform:translateY(-14px) rotate(12deg);opacity:1}}
+
+  /* form card */
+  .card{
+    position:relative;z-index:2;max-width:640px;margin:-8px auto 0;
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:30px;padding:32px 30px 30px;
+    box-shadow:var(--shadow-card);
+    transition:background .35s ease;
+  }
+  .card.shake{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+
+  .rate-title{
+    text-align:center;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .rate-title .star-emoji{font-size:20px;color:#FFCB45;filter:drop-shadow(0 0 6px rgba(255,180,40,.6))}
+  .stars{display:flex;justify-content:center;gap:8px;margin:14px 0 20px}
+  .star{
+    background:transparent;border:0;cursor:pointer;font-size:46px;line-height:1;color:var(--star-off);
+    transition:transform .15s ease, color .15s ease, filter .15s ease;
+    font-family:inherit;padding:4px;
+  }
+  .star:hover,.star:focus-visible{transform:scale(1.25) rotate(-8deg);color:var(--star-on);outline:none}
+  .star.on{color:var(--star-on);filter:drop-shadow(0 4px 8px rgba(255,176,32,.55))}
+
+  .lbl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:20px 2px 9px}
+  .lbl svg{width:20px;height:20px;color:var(--accent)}
+  .lbl .opt{color:var(--faint);font-weight:500;font-size:12px}
+
+  .field{position:relative;margin-top:2px}
+  .field textarea,.field input{
+    width:100%;background:var(--input-bg);border:1.5px solid var(--input-border);
+    border-radius:18px;padding:16px 44px 16px 16px;font-family:inherit;font-size:15px;color:var(--text);
+    outline:none;resize:none;transition:border-color .2s ease, box-shadow .2s ease, background .3s ease;
+    box-shadow:inset 0 2px 5px rgba(128,74,18,.05);
+    line-height:1.8;
+  }
+  html[dir=rtl] .field textarea, html[dir=rtl] .field input{padding:16px 16px 16px 44px}
+  .field textarea{min-height:88px}
+  .field textarea::placeholder,.field input::placeholder{color:#B99C7E;font-weight:400}
+  .field textarea:focus,.field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,47,.16), inset 0 2px 5px rgba(128,74,18,.05)}
+  .field .field-ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--faint);pointer-events:none}
+  html[dir=rtl] .field .field-ic{right:auto;left:16px}
+  .field textarea + .field-ic{top:auto;bottom:16px;transform:none;left:16px;right:auto}
+
+  .send{
+    width:100%;margin-top:24px;border:0;cursor:pointer;font-family:inherit;
+    padding:17px 24px;border-radius:999px;font-size:18px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,var(--btn-1) 0%,var(--btn-2) 100%);
+    box-shadow:0 14px 28px var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,.45);
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .send:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 18px 34px var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,.45)}
+  .send:active{transform:translateY(1px) scale(.99)}
+  .send svg{width:22px;height:22px;transform:scaleX(-1)}
+  .send .ray{color:rgba(255,255,255,.85);font-size:15px;font-weight:900}
+
+  .err-note{
+    display:none;margin-top:14px;padding:11px 14px;border-radius:14px;background:#FFF1EC;border:1.5px solid #FFD8CB;
+    color:#D6452F;font-size:13px;font-weight:700;text-align:center;line-height:1.8;
+  }
+  .err-note.show{display:block}
+
+  /* stats */
+  .stats{
+    max-width:640px;margin:18px auto 0;background:var(--stats);border:1px solid var(--card-border);
+    border-radius:24px;padding:18px 14px;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 12px 26px rgba(128,74,18,.12);gap:6px;
+    transition:background .35s ease;
+  }
+  .stat{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;flex:1;min-width:0}
+  .stat .num{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:900;line-height:1.2}
+  .stat .num svg{width:22px;height:22px;color:#FF5C7A}
+  .stat .num img{width:34px;height:34px;object-fit:contain}
+  .stat small{font-size:12px;color:var(--muted);font-weight:600}
+  .divider{width:1px;align-self:stretch;background:var(--card-border)}
+
+  /* forest */
+  .forest{margin:34px auto 0;width:100%;position:relative;z-index:1}
+  .forest img{width:100%;height:230px;object-fit:cover;display:block;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 42%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 42%);
+  }
+  .forest::after{content:"";position:absolute;inset:0;background:var(--dark-overlay);pointer-events:none}
+
+  .footer{text-align:center;padding:20px 10px 26px;color:var(--muted);font-size:13px;font-weight:500}
+  .footer .heart{color:#FF5C7A}
+
+  /* toast */
+  .toast{
+    position:fixed;top:18px;left:50%;opacity:0;visibility:hidden;transform:translate(-50%,-140%);z-index:60;
+    display:flex;align-items:center;gap:10px;max-width:92vw;
+    background:#1E6B3A;color:#E9FBEE;border:1px solid #2e8a4f;
+    padding:13px 20px;border-radius:999px;font-size:14px;font-weight:700;
+    box-shadow:0 14px 30px rgba(20,80,45,.35);
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .toast{transition:transform .45s cubic-bezier(.22,1.4,.36,1),opacity .3s ease,visibility .3s ease}
+  .toast.err{background:#8C2418;color:#FFEDE8;border-color:#c0392b;box-shadow:0 14px 30px rgba(140,40,25,.35)}
+
+  @media (max-width:560px){
+    .brand .name{font-size:16px}
+    .brand img{width:44px;height:44px}
+    .card{padding:26px 20px 26px;border-radius:26px}
+    .star{font-size:40px}
+    .stats{flex-wrap:wrap;gap:10px;padding:16px 12px}
+    .divider{display:none}
+    .stat{flex:1 1 30%}
+    .forest img{height:190px}
+  }
 </style>
 </head>
 <body>
+
   <div class="blob a"></div>
   <div class="blob b"></div>
 
-  <div class="card">
-    <div id="home">
-      <div class="logo">🚀</div>
-      <h1>به سایت من خوش آمدید</h1>
-      <p class="sub">یه سایت ساده و مدرن که با یه کلیک شروع میشه. دکمه زیر رو بزن ببین چی میشه!</p>
-      <button class="btn" onclick="start()">شروع</button>
-    </div>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="منو">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
 
-    <div id="welcome" class="welcome">
-      <div class="logo">✨</div>
-      <h2>خوش اومدی! 🎉</h2>
-      <p>سایت با موفقیت باز شد. حالا می‌تونی محتواش رو عوض کنی.</p>
-      <p class="counter">تعداد کلیک روی «شروع»: <b id="count">0</b></p>
-      <button class="restart" onclick="reset()">بازگشت</button>
-    </div>
+    <a class="brand" href="#" aria-label="روباها نظر">
+      <img src="assets/fox-logo.png" alt="روباه" />
+      <span style="text-align:right;line-height:1.6">
+        <span class="name" style="display:block">روباها نظر</span>
+        <span class="sub" style="display:block">نظرات شما، مسیر بهتر ماست <span class="heart">❤</span></span>
+      </span>
+    </a>
+
+    <button class="icon-btn" id="themeBtn" aria-label="حالت شب">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay">
+    <nav class="menu" aria-label="منوی اصلی">
+      <button class="icon-btn" id="menuClose" style="align-self:flex-end" aria-label="بستن منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <a href="#">خانه <small>صفحه اصلی</small></a>
+      <a href="#">درباره ما <small>داستان روباه‌ها</small></a>
+      <a href="#">نظرات <small>نظر شما، مسیر بهتر ماست</small></a>
+      <a href="#">تماس با ما <small>چیزی یاد بگیر از دنیا</small></a>
+    </nav>
   </div>
 
+  <main class="hero">
+    <div class="tagline">
+      <h2>نظر خودت رو با ما به اشتراک <span class="hl">بگذار!</span></h2>
+      <p>کمک کن تا تجربه‌مون راحت‌تر و بهتر بشه <span class="heart">❤</span></p>
+    </div>
+
+    <div class="fox-stage" aria-hidden="true">
+      <span class="float-heart h1">❤</span>
+      <span class="float-heart h2">❤</span>
+      <img src="assets/fox-hero.png" alt="روباه دوست‌داشتنی" />
+    </div>
+
+    <form class="card" id="feedbackForm" novalidate>
+      <h3 class="rate-title">امتیاز شما به ما <span class="star-emoji">★</span></h3>
+
+      <div class="stars" id="stars" role="radiogroup" aria-label="امتیازدهی">
+        <button type="button" class="star" data-v="1" aria-label="یک ستاره">★</button>
+        <button type="button" class="star" data-v="2" aria-label="دو ستاره">★</button>
+        <button type="button" class="star" data-v="3" aria-label="سه ستاره">★</button>
+        <button type="button" class="star" data-v="4" aria-label="چهار ستاره">★</button>
+        <button type="button" class="star" data-v="5" aria-label="پنج ستاره">★</button>
+      </div>
+
+      <label class="lbl" for="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        متن نظر
+      </label>
+      <div class="field">
+        <textarea id="review" rows="3" placeholder="نظرتون رو اینجا بنویسید…" aria-label="متن نظر"></textarea>
+        <svg class="field-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </div>
+
+      <label class="lbl" for="suggestion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        پیشنهاد یا ایده جدید <span class="opt">(اختیاری)</span>
+      </label>
+      <div class="field">
+        <input id="suggestion" type="text" placeholder="اگه پیشنهادی داری، بنویسید…" aria-label="پیشنهاد یا ایده جدید" />
+        <svg class="field-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      </div>
+
+      <button type="submit" class="send" id="sendBtn">
+        <span class="ray">✦</span>
+        ارسال نظر
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><line x1="22" y1="2" x2="11" y2="13"/></svg>
+        <span class="ray">✦</span>
+      </button>
+
+      <p class="err-note" id="errNote" role="alert"></p>
+    </form>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="num">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.3 2.3 4.9 5.7 4.9c2 0 3.6 1.1 4.6 2.8.3.6.7 1 1.3 1s1-.4 1.3-1c1-1.7 2.6-2.8 4.6-2.8 3.4 0 5.3 3.4 3.7 6.8C19.5 16.1 12 21 12 21z"/></svg>
+          <span id="statCount">+۲۵۰</span>
+        </span>
+        <small>نظر ثبت شده</small>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="num" style="color:var(--text)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="20" x2="5" y2="14"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="19" y1="20" x2="19" y2="4"/></svg>
+          <span>۹۲٪</span>
+        </span>
+        <small>رضایت کاربران</small>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="num">
+          <img src="assets/fox-logo.png" alt="" />
+          <span>با تشکر از</span>
+        </span>
+        <small>همکاری شما ❤</small>
+      </div>
+    </div>
+  </main>
+
+  <div class="forest" aria-hidden="true">
+    <img src="assets/forest-bg.png" alt="جنگل در غروب" />
+  </div>
+
+  <footer class="footer">
+    <p>طراحی شده با <span class="heart">❤</span> برای دوستدارانی که نظر می‌دهند</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  let clicks = 0;
-  function start() {
-    clicks++;
-    document.getElementById("count").textContent = clicks;
-    document.getElementById("home").style.display = "none";
-    document.getElementById("welcome").classList.add("show");
+(function(){
+  "use strict";
+
+  var html = document.documentElement;
+  var statsBase = 250;
+  var extra = 0;
+
+  var faDigits = "۰۱۲۳۴۵۶۷۸۹";
+  function faNum(n){
+    return String(n).replace(/[0-9]/g, function(d){ return faDigits[+d]; });
   }
-  function reset() {
-    document.getElementById("welcome").classList.remove("show");
-    document.getElementById("home").style.display = "block";
+
+  /* ---------- theme ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  function savedTheme(){
+    try { return localStorage.getItem("روباه_theme"); } catch(e){ return null; }
   }
+  function applyTheme(t){
+    html.classList.toggle("dark", t === "dark");
+    try { localStorage.setItem("روباه_theme", t); } catch(e){}
+  }
+  applyTheme(savedTheme() || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    applyTheme(html.classList.contains("dark") ? "light" : "dark");
+  });
+
+  /* ---------- menu ---------- */
+  var menuOverlay = document.getElementById("menuOverlay");
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    menuOverlay.classList.add("open"); menuOverlay.setAttribute("aria-expanded","true");
+  });
+  function closeMenu(){ menuOverlay.classList.remove("open"); }
+  document.getElementById("menuClose").addEventListener("click", closeMenu);
+  menuOverlay.addEventListener("click", function(e){ if (e.target === menuOverlay) closeMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+  /* ---------- stars ---------- */
+  var starBtns = Array.prototype.slice.call(document.querySelectorAll("#stars .star"));
+  var rating = 0, hover = 0;
+  function paint(){
+    var active = hover || rating;
+    starBtns.forEach(function(b, i){ b.classList.toggle("on", i < active); });
+  }
+  starBtns.forEach(function(b, i){
+    b.addEventListener("click", function(){ rating = i + 1; hover = 0; paint(); });
+    b.addEventListener("mouseenter", function(){ hover = i + 1; paint(); });
+    b.addEventListener("mouseleave", function(){ hover = 0; paint(); });
+    b.addEventListener("focus", function(){ hover = i + 1; paint(); });
+    b.addEventListener("blur", function(){ hover = 0; paint(); });
+  });
+
+  /* ---------- form ---------- */
+  var form = document.getElementById("feedbackForm");
+  var reviewEl = document.getElementById("review");
+  var suggestionEl = document.getElementById("suggestion");
+  var errNote = document.getElementById("errNote");
+  var statCount = document.getElementById("statCount");
+  var toast = document.getElementById("toast");
+  var card = form.querySelector(".card") || form;
+  var toastTimer = null;
+
+  function showToast(kind, msg){
+    clearTimeout(toastTimer);
+    toast.classList.remove("ok","err");
+    toast.classList.add(kind);
+    toast.textContent = msg;
+    toast.classList.add("show");
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4000);
+  }
+
+  function shake(){
+    form.classList.remove("shake");
+    void form.offsetWidth;
+    form.classList.add("shake");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var review = reviewEl.value.trim();
+    var problems = [];
+    if (!rating) problems.push("لطفاً ستاره‌هات رو انتخاب کن");
+    if (!review) problems.push("لطفاً متنی برای نظرت بنویس");
+
+    if (problems.length){
+      errNote.style.display = "block";
+      errNote.textContent = "⚠️ " + problems.join(" — ");
+      shake();
+      showToast("err", "اول لطفاً ستاره و متنی ثبت کن!");
+      return;
+    }
+
+    errNote.style.display = "none";
+    extra += 1;
+    statCount.textContent = "+" + faNum(statsBase + extra);
+    showToast("ok", "ممنون! نظر شما با موفقیت ثبت شد ❤️");
+    reviewEl.value = "";
+    suggestionEl.value = "";
+    rating = 0; hover = 0; paint();
+    reviewEl.focus();
+  });
+
+  [reviewEl, suggestionEl].forEach(function(el){
+    el.addEventListener("input", function(){
+      if (errNote.style.display !== "none") errNote.style.display = "none";
+    });
+  });
+
+  /* toggle menu aria */
+  document.getElementById("menuBtn").setAttribute("aria-haspopup","true");
+})();
 </script>
 </body>
 </html>
