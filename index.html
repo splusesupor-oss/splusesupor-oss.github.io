@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=1200, user-scalable=yes, maximum-scale=6" />
 <title>روباها نظر | نظرات شما، مسیر بهتر ماست</title>
 <meta name="description" content="نظر خودت رو با ما به اشتراک بگذار!" />
 <link rel="icon" type="image/png" href="assets/fox-logo.png" />
@@ -36,7 +36,7 @@
   }
 
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{
     font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
     background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
@@ -62,12 +62,12 @@
 
   main,.topbar,.forest,.footer{position:relative;z-index:1}
 
-  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 
   /* top bar */
   .topbar{
     display:flex;align-items:center;justify-content:space-between;
-    max-width:860px;margin:0 auto;padding:18px 22px 0;
+    max-width:1200px;margin:0 auto;padding:18px 22px 0;
   }
   .icon-btn{
     width:48px;height:48px;border-radius:16px;border:1px solid var(--card-border);
@@ -92,7 +92,7 @@
   /* menu overlay */
   .menu-overlay{
     position:fixed;inset:0;z-index:40;background:rgba(40,22,9,.45);backdrop-filter:blur(4px);
-    display:flex;justify-content:flex-start;align-items:flex-start;
+    display:flex;justify-content:flex-start;align-items:flex-start;overflow:hidden;
     opacity:0;pointer-events:none;transition:opacity .25s ease;
   }
   .menu-overlay.open{opacity:1;pointer-events:auto}
@@ -113,7 +113,7 @@
   .menu a small{color:var(--muted);font-weight:500;font-size:12px}
 
   /* hero */
-  .hero{max-width:860px;margin:0 auto;padding:6px 18px 0;text-align:center}
+  .hero{max-width:1200px;margin:0 auto;padding:6px 18px 0;text-align:center}
   .tagline h2{
     font-size:clamp(23px,5.4vw,32px);font-weight:900;line-height:1.5;color:var(--text);
     margin:26px auto 8px;max-width:640px;text-wrap:balance;
@@ -229,17 +229,6 @@
   .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .toast{transition:transform .45s cubic-bezier(.22,1.4,.36,1),opacity .3s ease,visibility .3s ease}
   .toast.err{background:#8C2418;color:#FFEDE8;border-color:#c0392b;box-shadow:0 14px 30px rgba(140,40,25,.35)}
-
-  @media (max-width:560px){
-    .brand .name{font-size:16px}
-    .brand img{width:44px;height:44px}
-    .card{padding:26px 20px 26px;border-radius:26px}
-    .star{font-size:40px}
-    .stats{flex-wrap:wrap;gap:10px;padding:16px 12px}
-    .divider{display:none}
-    .stat{flex:1 1 30%}
-    .forest img{height:190px}
-  }
 </style>
 </head>
 <body>
