@@ -245,6 +245,71 @@
   .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .toast{transition:transform .45s cubic-bezier(.22,1.4,.36,1),opacity .3s ease,visibility .3s ease}
   .toast.err{background:#8C2418;color:#FFEDE8;border-color:#c0392b;box-shadow:0 14px 30px rgba(140,40,25,.35)}
+
+  /* ================================================================
+     Responsive mobile fallback — native layout used when the page renders at
+     the real device width (in-app WebViews like Telegram that ignore the
+     viewport meta). Browsers honoring width=1200 keep the fixed desktop layout.
+     ================================================================ */
+  @media (max-width: 768px){
+    #page{ max-width:none; }
+    .topbar{ padding:12px 16px 0; }
+    .icon-btn{ width:44px; height:44px; border-radius:14px; }
+    .icon-btn svg{ width:20px; height:20px; }
+    .brand img{ width:46px; height:46px; }
+    .brand .name{ font-size:17px; }
+    .brand .sub{ font-size:11.5px; }
+
+    .hero{ padding:2px 0 0; }
+    .tagline{ padding:0 16px; }
+    .tagline h2{ font-size:21px; margin:14px auto 6px; line-height:1.55; }
+    .tagline p{ font-size:13.5px; line-height:1.75; }
+
+    .fox-stage{ width:min(210px,46%); margin:6px auto 0; }
+    .float-heart.h1{ font-size:16px; }
+    .float-heart.h2{ font-size:13px; }
+
+    .card{
+      max-width:84%;
+      margin:-6px auto 0;
+      padding:24px 19px 22px;
+      border-radius:24px;
+    }
+    .rate-title{ font-size:19px; gap:8px; }
+    .rate-title .star-emoji{ font-size:18px; }
+    .stars{ gap:9px; margin:11px 0 15px; }
+    .star{ font-size:38px; padding:3px; }
+    .star:hover,.star:focus-visible{ transform:scale(1.18) rotate(-8deg); }
+
+    .lbl{ font-size:15px; gap:8px; margin:16px 2px 9px; }
+    .lbl svg{ width:19px; height:19px; }
+    .lbl .opt{ font-size:11.5px; }
+    .field textarea,.field input{
+      font-size:15px; line-height:1.7;
+      padding:15px 16px 15px 42px;
+      border-radius:16px;
+    }
+    .field textarea{ min-height:104px; }
+    .field .field-ic{ width:21px; height:21px; right:auto; left:16px; }
+    .field textarea + .field-ic{ top:auto; bottom:14px; left:16px; right:auto; }
+
+    .send{ font-size:18px; gap:9px; margin-top:20px; padding:17px 20px; }
+    .send svg{ width:21px; height:21px; }
+    .send .ray{ font-size:15px; }
+
+    .err-note{ font-size:12.5px; padding:11px 14px; margin-top:13px; border-radius:13px; line-height:1.75; }
+
+    .stats{ max-width:84%; padding:15px 10px; gap:7px; margin-top:16px; border-radius:20px; }
+    .stat .num{ font-size:18px; gap:6px; }
+    .stat .num svg{ width:20px; height:20px; }
+    .stat .num img{ width:31px; height:31px; }
+    .stat small{ font-size:11.5px; }
+
+    .footer{ padding:20px 18px 34px; }
+    .footer p{ font-size:13px; line-height:2.05; }
+
+    .toast{ top:12px; font-size:12.5px; padding:11px 17px; }
+  }
 </style>
 </head>
 <body>
@@ -382,25 +447,35 @@
 (function(){
   "use strict";
 
-  /* ---------- make the desktop site fit WebViews that ignore the viewport meta ---------- */
+  /* ---------- fit narrow/impatient viewports ----------
+     Wide meta-honoring browsers render the fixed 1200px layout natively (unchanged).
+     A narrow real viewport (in-app WebViews like Telegram that ignore the viewport meta)
+     uses the native responsive mobile CSS below — no scaling needed.
+     A mid-width viewport (>=768px, meta ignored) scales the 1200px layout to fit. */
   var pageEl = document.getElementById("page");
   var DESKTOP_WIDTH = 1200;
+  var MOBILE_BREAKPOINT = 768;
   function fit(){
     if (!pageEl) return;
     var w = window.innerWidth;
     var h = window.innerHeight;
-    if (w >= DESKTOP_WIDTH){
-      pageEl.classList.remove("scaled");
-      pageEl.style.transform = ""; pageEl.style.transformOrigin = "";
-      pageEl.style.minHeight = "";
-      document.body.style.height = "";
+    pageEl.classList.remove("scaled");
+    pageEl.style.transform = ""; pageEl.style.transformOrigin = "";
+    pageEl.style.minHeight = "";
+    document.body.style.height = "";
+    if (w < MOBILE_BREAKPOINT) {
+      /* narrow: responsive mobile CSS takes over, nothing to scale */
       return;
     }
+    if (w >= DESKTOP_WIDTH) {
+      /* desktop: natural flow, no scaling */
+      return;
+    }
+    /* intermediate: scale the fixed 1200px layout to fit */
     var scale = w / DESKTOP_WIDTH;
     pageEl.classList.add("scaled");
     pageEl.style.transformOrigin = "top left";
     pageEl.style.transform = "scale(" + scale + ")";
-    /* make the page fill the screen (forest fills the rest) */
     var natural = pageEl.scrollHeight || pageEl.offsetHeight;
     var needed = Math.max(natural, Math.ceil(h / scale));
     pageEl.style.minHeight = needed + "px";
