@@ -41,10 +41,20 @@
     font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
     background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
     color:var(--text);
-    min-height:100vh;
     overflow-x:hidden;
     position:relative;
     transition:background .35s ease,color .35s ease;
+  }
+  #page{
+    position:relative;
+    display:flex;flex-direction:column;
+    width:100%;max-width:1200px;margin:0 auto;
+    min-height:100vh;
+  }
+  #page.scaled{
+    position:absolute;left:0;top:0;
+    width:1200px;max-width:none;margin:0;
+    min-height:0;
   }
   .heart{color:#FF5C7A}
 
@@ -207,16 +217,22 @@
   .stat small{font-size:12px;color:var(--muted);font-weight:600}
   .divider{width:1px;align-self:stretch;background:var(--card-border)}
 
-  /* forest */
-  .forest{margin:34px auto 0;width:100%;position:relative;z-index:1}
-  .forest img{width:100%;height:230px;object-fit:cover;display:block;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 42%);
-    mask-image:linear-gradient(to bottom,transparent 0%,#000 42%);
+  /* footer / forest */
+  .footer-sec{position:relative;flex:1 0 auto;min-height:420px;margin-top:30px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .footer-bg{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:center 66%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.85) 46%,#000 68%);
+    mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.85) 46%,#000 68%);
   }
-  .forest::after{content:"";position:absolute;inset:0;background:var(--dark-overlay);pointer-events:none}
-
-  .footer{text-align:center;padding:20px 10px 26px;color:var(--muted);font-size:13px;font-weight:500}
-  .footer .heart{color:#FF5C7A}
+  .footer-overlay{position:absolute;inset:0;background:var(--dark-overlay);pointer-events:none}
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    padding:30px 24px 44px;color:#FFF7EC;
+    text-shadow:0 2px 12px rgba(70,32,6,.6);
+  }
+  .footer p{font-size:15px;font-weight:600;line-height:2.2}
+  .footer .heart{color:#FFB3C6}
 
   /* toast */
   .toast{
@@ -232,7 +248,7 @@
 </style>
 </head>
 <body>
-
+  <div id="page">
   <div class="blob a"></div>
   <div class="blob b"></div>
 
@@ -351,19 +367,51 @@
     </div>
   </main>
 
-  <div class="forest" aria-hidden="true">
-    <img src="assets/forest-bg.png" alt="جنگل در غروب" />
+  <div class="footer-sec">
+    <img class="footer-bg" src="assets/forest-bg.png" alt="جنگل در غروب با روباه" aria-hidden="true" />
+    <div class="footer-overlay"></div>
+    <footer class="footer">
+      <p>طراحی شده با <span class="heart">❤</span> برای دوستدارانی که نظر می‌دهند</p>
+    </footer>
   </div>
 
-  <footer class="footer">
-    <p>طراحی شده با <span class="heart">❤</span> برای دوستدارانی که نظر می‌دهند</p>
-  </footer>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div><!-- /page -->
 
 <script>
 (function(){
   "use strict";
+
+  /* ---------- make the desktop site fit WebViews that ignore the viewport meta ---------- */
+  var pageEl = document.getElementById("page");
+  var DESKTOP_WIDTH = 1200;
+  function fit(){
+    if (!pageEl) return;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    if (w >= DESKTOP_WIDTH){
+      pageEl.classList.remove("scaled");
+      pageEl.style.transform = ""; pageEl.style.transformOrigin = "";
+      pageEl.style.minHeight = "";
+      document.body.style.height = "";
+      return;
+    }
+    var scale = w / DESKTOP_WIDTH;
+    pageEl.classList.add("scaled");
+    pageEl.style.transformOrigin = "top left";
+    pageEl.style.transform = "scale(" + scale + ")";
+    /* make the page fill the screen (forest fills the rest) */
+    var natural = pageEl.scrollHeight || pageEl.offsetHeight;
+    var needed = Math.max(natural, Math.ceil(h / scale));
+    pageEl.style.minHeight = needed + "px";
+    document.body.style.height = Math.ceil(needed * scale) + "px";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", fit);
+  window.addEventListener("load", fit);
+  window.addEventListener("pageshow", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   var html = document.documentElement;
   var statsBase = 250;
