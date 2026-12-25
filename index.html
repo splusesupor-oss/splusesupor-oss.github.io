@@ -566,6 +566,13 @@
       return;
     }
     try { localStorage.setItem("روباه_name", name); } catch(e){}
+    /* save the review to the local list so the admin panel can show it */
+    try {
+      var list = JSON.parse(localStorage.getItem("روباه_reviews") || "[]");
+      list.unshift({ name: name, rating: rating, idea: suggestionEl.value.trim(), date: new Date().toISOString() });
+      if (list.length > 200) list = list.slice(0, 200);
+      localStorage.setItem("روباه_reviews", JSON.stringify(list));
+    } catch(e){}
     extra += 1;
     statCount.textContent = "+" + faNum(statsBase + extra);
     closeModal();

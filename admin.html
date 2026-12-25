@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>پنل مدیریت | نظرات روباها</title>
+<meta name="description" content="پنل مدیریت — نظرهای ثبت‌شده" />
+<link rel="icon" type="image/png" href="assets/fox-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg-1:#FDF1DC; --bg-2:#FAE0B4;
+    --card:#FFFEFB; --card-border:#F6E7CF;
+    --text:#472A12; --muted:#96714E; --faint:#B99C7E;
+    --input-bg:#FFFBF2; --input-border:#EEDCBF;
+    --star-on:#FFB020; --star-off:#DCC9A8;
+    --btn-1:#FF8A3C; --btn-2:#FF6414; --btn-shadow:rgba(255,98,20,.42);
+    --accent:#FF7A2F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
+    color:var(--text);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::after{
+    content:"";
+    position:fixed;left:0;right:0;bottom:0;height:44vh;
+    background:url("assets/forest-bg.png") center 66% / cover no-repeat;
+    z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.8) 46%,#000 72%);
+    mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.8) 46%,#000 72%);
+  }
+  .admin-shell{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 18px;border-bottom:1px solid var(--card-border);margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .brand img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(120,60,10,.25))}
+  .brand .name{font-size:19px;font-weight:900;line-height:1.4}
+  .brand .sub{font-size:12px;color:var(--muted);font-weight:500}
+  .back-link{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-size:15px;font-weight:800;color:#fff;background:linear-gradient(180deg,var(--btn-1),var(--btn-2));
+    padding:11px 20px;border-radius:999px;box-shadow:0 8px 20px var(--btn-shadow);
+    transition:transform .16s ease,filter .16s ease;
+  }
+  .back-link:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .back-link svg{width:18px;height:18px;transform:scaleX(-1)}
+
+  .admin-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .admin-head h1{font-size:30px;font-weight:900;display:flex;align-items:center;gap:12px}
+  .admin-head h1 .bee{font-size:32px}
+  .counter-chip{
+    background:var(--card);border:1px solid var(--card-border);border-radius:999px;
+    padding:10px 20px;font-size:17px;font-weight:900;box-shadow:0 8px 18px rgba(128,74,18,.12);
+    display:flex;align-items:center;gap:9px;
+  }
+  .counter-chip .star-ic{color:#FFB020;font-size:20px;filter:drop-shadow(0 2px 4px rgba(255,180,40,.6))}
+
+  .empty{
+    background:var(--card);border:1.5px dashed var(--card-border);border-radius:26px;
+    padding:56px 30px;text-align:center;color:var(--muted);font-size:20px;font-weight:700;
+    box-shadow:0 12px 26px rgba(128,74,18,.10);
+  }
+  .empty .big{font-size:64px;display:block;margin-bottom:16px;filter:drop-shadow(0 6px 12px rgba(120,60,10,.25))}
+
+  .review-card{
+    position:relative;overflow:hidden;border-radius:24px;
+    min-height:148px;margin-bottom:16px;
+    box-shadow:0 16px 32px rgba(70,32,6,.28);
+    background:url("assets/forest-bg.png") center 62% / cover no-repeat;
+    display:flex;align-items:center;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .review-card:hover{transform:translateY(-3px);box-shadow:0 22px 42px rgba(70,32,6,.34)}
+  .review-card .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,15,7,.12) 0%,rgba(26,15,7,.34) 100%)}
+  .review-card .body{position:relative;z-index:2;width:100%;padding:22px 26px;color:#FFF7EC;text-shadow:0 2px 12px rgba(70,32,6,.8)}
+  .review-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .review-card .who{font-size:19px;font-weight:900;line-height:1.5;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .review-card .who .avatar{
+    width:36px;height:36px;border-radius:50%;background:#FFF7EC;color:var(--btn-2);
+    display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;
+    box-shadow:0 4px 10px rgba(70,32,6,.4);flex-shrink:0;
+  }
+  .review-card .stars{display:flex;align-items:center;gap:6px;font-size:19px;letter-spacing:2px}
+  .review-card .stars .n{font-size:14px;color:#FFE3C8;font-weight:700;letter-spacing:0}
+  .review-card .idea{
+    font-size:18px;line-height:1.9;font-weight:500;color:#FFF1E0;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .review-card .idea-empty{color:#FFD9B8;opacity:.75;font-style:italic}
+  .review-card .time{font-size:12.5px;color:#FFDCC0;font-weight:600;opacity:.9}
+
+  .footer-note{text-align:center;font-size:13.5px;color:#7A5330;font-weight:600;margin-top:34px;line-height:1.9}
+  .no-javascript{display:none}
+
+  @media (max-width:640px){
+    .admin-head h1{font-size:24px}
+    .review-card .body{padding:18px 18px}
+    .review-card .who{font-size:17px}
+    .review-card .idea{font-size:16.5px;line-height:1.85}
+    .review-card .stars{font-size:17px}
+    .topbar{flex-direction:column;gap:10px;align-items:flex-start}
+    .counter-chip{font-size:15px;padding:8px 16px}
+  }
+</style>
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="روباها نظر">
+        <img src="assets/fox-logo.png" alt="روباها نظر" />
+        <span>
+          <span class="name" style="display:block">پنل مدیریت</span>
+          <span class="sub" style="display:block">روباها نظر &nbsp;❤</span>
+        </span>
+      </a>
+      <a class="back-link" href="./">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        بازگشت به صفحه‌ی اصلی
+      </a>
+    </header>
+
+    <div class="admin-head">
+      <h1><span class="bee">🦊</span> نظرات ثبت‌شده</h1>
+      <div class="counter-chip"><span class="star-ic">★</span><span id="totalCount">۰</span> نظر</div>
+    </div>
+
+    <div id="list"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <span class="big">🦊</span>
+      هنوز نظری ثبت نشده هنوز!<br />از صفحه‌ی اصلی یک نظر ثبت کن،<br />اینجا نمایش داده می‌شود ✨
+    </div>
+
+    <p class="footer-note">نظرات در مرورگر شما ذخیره می‌شوند. برای دیدن همه‌ی نظرات از همان دستگاهی که در آن فورم پر شده، استفاده کنید.</p>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+      var list = document.getElementById("list");
+      var emptyState = document.getElementById("emptyState");
+      var totalCount = document.getElementById("totalCount");
+      var faDigits = "۰۱۲۳۴۵۶۷۸۹";
+      var arr = [];
+
+      function faNum(n){
+        return String(n).replace(/[0-9]/g, function(d){ return faDigits[+d]; });
+      }
+      function faDate(d){
+        try{
+          var dt = new Date(d);
+          if (isNaN(dt)) return "";
+          return dt.toLocaleDateString("fa-IR", { year:"numeric", month:"2-digit", day:"2-digit" }) + " · " +
+                 dt.toLocaleTimeString("fa-IR", { hour:"2-digit", minute:"2-digit" });
+        }catch(e){ return ""; }
+      }
+      function esc(s){
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+      function starStr(n){
+        n = Math.max(0, Math.min(5, Number(n) || 0));
+        var s = "";
+        for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆";
+        return s;
+      }
+      function isEmpty(s){ return String(s == null ? "" : s).trim().length === 0; }
+
+      try { arr = JSON.parse(localStorage.getItem("روباه_reviews") || "[]"); } catch(e){ arr = []; }
+      if (!Array.isArray(arr)) arr = [];
+
+      /* sort newest first */
+      arr = arr.slice().sort(function(a, b){ return (new Date(b.date || 0)) - (new Date(a.date || 0)); });
+
+      totalCount.textContent = faNum(arr.length);
+
+      if (arr.length === 0){
+        emptyState.style.display = "block";
+      } else {
+        var html = "";
+        arr.forEach(function(r){
+          var name = r && r.name ? String(r.name) : "بدون نام";
+          var initial = name.trim().charAt(0) || "؟";
+          var stars = starStr(r && r.rating);
+          var starsNum = r && r.rating ? faNum(r.rating) : faNum(0);
+          var idea = r && r.idea ? String(r.idea).trim() : "";
+          var ideaHtml = idea
+            ? "<p class=\"idea\">" + esc(idea) + "</p>"
+            : "<p class=\"idea idea-empty\">بدون محتوا</p>";
+          html +=
+            '<article class="review-card">' +
+              '<div class="overlay"></div>' +
+              '<div class="body">' +
+                '<div class="row">' +
+                  '<span class="who"><span class="avatar">' + esc(initial) + '</span>' + esc(name) + '</span>' +
+                  '<span class="stars">' + stars + ' <span class="n">(' + starsNum + '/۵)</span></span>' +
+                '</div>' +
+                ideaHtml +
+                (r && r.date ? '<div class="time">🗓 ' + esc(faDate(r.date)) + '</div>' : "") +
+              '</div>' +
+            '</article>';
+        });
+        list.innerHTML = html;
+      }
+    })();
+  </script>
+</body>
+</html>
