@@ -125,11 +125,11 @@
   /* hero */
   .hero{width:100%;max-width:1200px;margin:0 auto;padding:6px 18px 0;text-align:center}
   .tagline h2{
-    font-size:clamp(24px,5.6vw,34px);font-weight:900;line-height:1.5;color:var(--text);
+    font-size:clamp(27px,6.2vw,38px);font-weight:900;line-height:1.5;color:var(--text);
     margin:26px auto 8px;max-width:640px;text-wrap:balance;
   }
   .tagline h2 .hl{color:var(--accent)}
-  .tagline p{font-size:15px;color:var(--muted);line-height:1.9;font-weight:500}
+  .tagline p{font-size:16.5px;color:var(--muted);line-height:1.9;font-weight:500}
   .tagline p .heart{font-size:14px}
 
   .fox-stage{position:relative;display:block;margin:10px auto 0;width:min(370px,72%);z-index:3;pointer-events:none}
@@ -152,32 +152,32 @@
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 
   .rate-title{
-    text-align:center;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;
+    text-align:center;font-size:31px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;
   }
-  .rate-title .star-emoji{font-size:24px;color:#FFCB45;filter:drop-shadow(0 0 6px rgba(255,180,40,.6))}
+  .rate-title .star-emoji{font-size:27px;color:#FFCB45;filter:drop-shadow(0 0 6px rgba(255,180,40,.6))}
   .stars{display:flex;justify-content:center;gap:13px;margin:20px 0 24px}
   .star{
-    background:transparent;border:0;cursor:pointer;font-size:66px;line-height:1;color:var(--star-off);
+    background:transparent;border:0;cursor:pointer;font-size:72px;line-height:1;color:var(--star-off);
     transition:transform .15s ease, color .15s ease, filter .15s ease;
     font-family:inherit;padding:6px;
   }
   .star:hover,.star:focus-visible{transform:scale(1.25) rotate(-8deg);color:var(--star-on);outline:none}
   .star.on{color:var(--star-on);filter:drop-shadow(0 4px 8px rgba(255,176,32,.55))}
 
-  .lbl{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin:28px 2px 14px}
+  .lbl{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin:28px 2px 14px}
   .lbl svg{width:24px;height:24px;color:var(--accent)}
-  .lbl .opt{color:var(--faint);font-weight:500;font-size:15px}
+  .lbl .opt{color:var(--faint);font-weight:500;font-size:17px}
 
   .field{position:relative;margin-top:2px}
   .field textarea,.field input{
     width:100%;background:var(--input-bg);border:1.5px solid var(--input-border);
-    border-radius:20px;padding:21px 48px 21px 20px;font-family:inherit;font-size:19px;color:var(--text);
+    border-radius:20px;padding:21px 48px 21px 20px;font-family:inherit;font-size:21px;color:var(--text);
     outline:none;resize:none;transition:border-color .2s ease, box-shadow .2s ease, background .3s ease;
     box-shadow:inset 0 2px 5px rgba(128,74,18,.05);
     line-height:1.85;
   }
   html[dir=rtl] .field textarea, html[dir=rtl] .field input{padding:21px 20px 21px 48px}
-  .field textarea{min-height:140px}
+  .field textarea{min-height:118px}
   .field textarea::placeholder,.field input::placeholder{color:#B99C7E;font-weight:400}
   .field textarea:focus,.field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,47,.16), inset 0 2px 5px rgba(128,74,18,.05)}
   .field .field-ic{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--faint);pointer-events:none}
@@ -186,7 +186,7 @@
 
   .send{
     width:100%;margin-top:30px;border:0;cursor:pointer;font-family:inherit;
-    padding:24px 28px;border-radius:999px;font-size:24px;font-weight:800;color:#fff;
+    padding:24px 28px;border-radius:999px;font-size:26px;font-weight:800;color:#fff;
     background:linear-gradient(180deg,var(--btn-1) 0%,var(--btn-2) 100%);
     box-shadow:0 14px 28px var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,.45);
     display:flex;align-items:center;justify-content:center;gap:12px;
@@ -199,7 +199,7 @@
 
   .err-note{
     display:none;margin-top:18px;padding:14px 18px;border-radius:16px;background:#FFF1EC;border:1.5px solid #FFD8CB;
-    color:#D6452F;font-size:15px;font-weight:700;text-align:center;line-height:1.8;
+    color:#D6452F;font-size:16px;font-weight:700;text-align:center;line-height:1.8;
   }
   .err-note.show{display:block}
 
@@ -211,10 +211,10 @@
     transition:background .35s ease;
   }
   .stat{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;flex:1;min-width:0}
-  .stat .num{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:900;line-height:1.2}
+  .stat .num{display:flex;align-items:center;gap:8px;font-size:28px;font-weight:900;line-height:1.2}
   .stat .num svg{width:26px;height:26px;color:#FF5C7A}
   .stat .num img{width:42px;height:42px;object-fit:contain}
-  .stat small{font-size:15px;color:var(--muted);font-weight:600}
+  .stat small{font-size:16.5px;color:var(--muted);font-weight:600}
   .divider{width:1px;align-self:stretch;background:var(--card-border)}
 
   /* footer / forest */
@@ -231,7 +231,7 @@
     padding:30px 24px 44px;color:#FFF7EC;
     text-shadow:0 2px 12px rgba(70,32,6,.6);
   }
-  .footer p{font-size:15px;font-weight:600;line-height:2.2}
+  .footer p{font-size:16.5px;font-weight:600;line-height:2.2}
   .footer .heart{color:#FFB3C6}
 
   /* toast */
@@ -258,13 +258,13 @@
     .icon-btn{ width:46px; height:46px; border-radius:15px; }
     .icon-btn svg{ width:22px; height:22px; }
     .brand img{ width:48px; height:48px; }
-    .brand .name{ font-size:18px; }
-    .brand .sub{ font-size:12.5px; }
+    .brand .name{ font-size:19px; }
+    .brand .sub{ font-size:13px; }
 
     .hero{ padding:2px 0 0; }
     .tagline{ padding:0 16px; }
-    .tagline h2{ font-size:clamp(21px,6vw,26px); margin:16px auto 8px; line-height:1.55; }
-    .tagline p{ font-size:15.5px; line-height:1.8; }
+    .tagline h2{ font-size:clamp(24px,6.6vw,30px); margin:16px auto 8px; line-height:1.55; }
+    .tagline p{ font-size:17px; line-height:1.8; }
 
     .fox-stage{ width:min(250px,58%); margin:10px auto 0; }
     .float-heart.h1{ font-size:18px; }
@@ -276,40 +276,40 @@
       padding:28px 22px 26px;
       border-radius:26px;
     }
-    .rate-title{ font-size:23px; gap:9px; }
-    .rate-title .star-emoji{ font-size:22px; }
-    .stars{ gap:10px; margin:14px 0 19px; }
-    .star{ font-size:46px; padding:4px; }
+    .rate-title{ font-size:27px; gap:9px; }
+    .rate-title .star-emoji{ font-size:25px; }
+    .stars{ gap:11px; margin:16px 0 21px; }
+    .star{ font-size:50px; padding:4px; }
     .star:hover,.star:focus-visible{ transform:scale(1.18) rotate(-8deg); }
 
-    .lbl{ font-size:17px; gap:9px; margin:19px 2px 11px; }
+    .lbl{ font-size:19px; gap:9px; margin:19px 2px 11px; }
     .lbl svg{ width:21px; height:21px; }
-    .lbl .opt{ font-size:13px; }
+    .lbl .opt{ font-size:14.5px; }
     .field textarea,.field input{
-      font-size:17px; line-height:1.78;
-      padding:17px 17px 17px 44px;
+      font-size:19px; line-height:1.78;
+      padding:18px 17px 18px 44px;
       border-radius:17px;
     }
-    .field textarea{ min-height:118px; }
+    .field textarea{ min-height:104px; }
     .field .field-ic{ width:22px; height:22px; right:auto; left:17px; }
     .field textarea + .field-ic{ top:auto; bottom:15px; left:17px; right:auto; }
 
-    .send{ font-size:21px; gap:10px; margin-top:23px; padding:19px 21px; }
+    .send{ font-size:23px; gap:10px; margin-top:23px; padding:19px 21px; }
     .send svg{ width:23px; height:23px; }
     .send .ray{ font-size:17px; }
 
-    .err-note{ font-size:14px; padding:12px 15px; margin-top:14px; border-radius:14px; line-height:1.8; }
+    .err-note{ font-size:15px; padding:12px 15px; margin-top:14px; border-radius:14px; line-height:1.8; }
 
     .stats{ max-width:86%; padding:17px 12px; gap:8px; margin-top:19px; border-radius:22px; }
-    .stat .num{ font-size:21px; gap:7px; }
+    .stat .num{ font-size:24px; gap:7px; }
     .stat .num svg{ width:23px; height:23px; }
     .stat .num img{ width:35px; height:35px; }
-    .stat small{ font-size:13.5px; }
+    .stat small{ font-size:15px; }
 
     .footer{ padding:22px 18px 38px; }
-    .footer p{ font-size:14px; line-height:2.1; }
+    .footer p{ font-size:15.5px; line-height:2.1; }
 
-    .toast{ top:12px; font-size:13.5px; padding:12px 18px; }
+    .toast{ top:12px; font-size:14.5px; padding:12px 18px; }
   }
 </style>
 </head>
@@ -378,27 +378,18 @@
         <button type="button" class="star" data-v="5" aria-label="پنج ستاره">★</button>
       </div>
 
-      <label class="lbl" for="review">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        متن نظر
-      </label>
-      <div class="field">
-        <textarea id="review" rows="3" placeholder="نظرتون رو اینجا بنویسید…" aria-label="متن نظر"></textarea>
-        <svg class="field-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      </div>
-
       <label class="lbl" for="suggestion">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
-        ایده جدید <span class="opt">(اختیاری)</span>
+        ایده و پیشنهادات جدید <span class="opt">(اختیاری)</span>
       </label>
       <div class="field">
-        <input id="suggestion" type="text" placeholder="اگه ایده‌ جدیدی داری، بنویسید…" aria-label="ایده جدید" />
+        <textarea id="suggestion" rows="4" placeholder="اگه ایده و پیشنهادی داری، بنویسید…" aria-label="ایده و پیشنهادات جدید"></textarea>
         <svg class="field-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
       </div>
 
       <button type="submit" class="send" id="sendBtn">
         <span class="ray">✦</span>
-        ارسال نظر
+        ارسال ایده
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><line x1="22" y1="2" x2="11" y2="13"/></svg>
         <span class="ray">✦</span>
       </button>
@@ -412,7 +403,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.3 2.3 4.9 5.7 4.9c2 0 3.6 1.1 4.6 2.8.3.6.7 1 1.3 1s1-.4 1.3-1c1-1.7 2.6-2.8 4.6-2.8 3.4 0 5.3 3.4 3.7 6.8C19.5 16.1 12 21 12 21z"/></svg>
           <span id="statCount">+۲۵۰</span>
         </span>
-        <small>نظر ثبت شده</small>
+        <small>ایده ثبت شده</small>
       </div>
       <div class="divider"></div>
       <div class="stat">
@@ -539,7 +530,6 @@
 
   /* ---------- form ---------- */
   var form = document.getElementById("feedbackForm");
-  var reviewEl = document.getElementById("review");
   var suggestionEl = document.getElementById("suggestion");
   var errNote = document.getElementById("errNote");
   var statCount = document.getElementById("statCount");
@@ -564,30 +554,27 @@
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
-    var review = reviewEl.value.trim();
     var problems = [];
     if (!rating) problems.push("لطفاً ستاره‌هات رو انتخاب کن");
-    if (!review) problems.push("لطفاً متنی برای نظرت بنویس");
 
     if (problems.length){
       errNote.style.display = "block";
       errNote.textContent = "⚠️ " + problems.join(" — ");
       shake();
-      showToast("err", "اول لطفاً ستاره و متنی ثبت کن!");
+      showToast("err", "اول لطفاً ستاره رو انتخاب کن!");
       return;
     }
 
     errNote.style.display = "none";
     extra += 1;
     statCount.textContent = "+" + faNum(statsBase + extra);
-    showToast("ok", "ممنون! نظر شما با موفقیت ثبت شد ❤️");
-    reviewEl.value = "";
+    showToast("ok", "ممنون! ایده شما با موفقیت ثبت شد ❤️");
     suggestionEl.value = "";
     rating = 0; hover = 0; paint();
-    reviewEl.focus();
+    suggestionEl.focus();
   });
 
-  [reviewEl, suggestionEl].forEach(function(el){
+  [suggestionEl].forEach(function(el){
     el.addEventListener("input", function(){
       if (errNote.style.display !== "none") errNote.style.display = "none";
     });
