@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سایت من</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Tahoma, "Vazirmatn", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .5;
+    animation: float 9s ease-in-out infinite;
+  }
+  .blob.a { width: 320px; height: 320px; background: #ff6ec4; top: -60px; right: -40px; }
+  .blob.b { width: 280px; height: 280px; background: #7873f5; bottom: -50px; left: -30px; animation-delay: -3s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-30px) translateX(20px); }
+  }
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  .logo {
+    width: 64px; height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#ff6ec4,#7873f5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+  h1 { font-size: 26px; margin-bottom: 12px; font-weight: 700; }
+  p.sub { font-size: 15px; line-height: 1.7; opacity: .9; margin-bottom: 28px; }
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #6a11cb;
+    background: #fff;
+    padding: 14px 44px;
+    border-radius: 999px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.3); }
+  .btn:active { transform: translateY(0); }
+
+  .welcome {
+    display: none;
+    animation: pop .4s ease;
+  }
+  .welcome.show { display: block; }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .welcome h2 { font-size: 24px; margin-bottom: 10px; }
+  .welcome p { font-size: 15px; opacity: .9; margin-bottom: 8px; }
+  .counter { font-size: 14px; opacity: .8; margin-top: 14px; }
+  .restart {
+    margin-top: 18px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.5);
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .restart:hover { background: rgba(255,255,255,.15); }
+</style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+
+  <div class="card">
+    <div id="home">
+      <div class="logo">🚀</div>
+      <h1>به سایت من خوش آمدید</h1>
+      <p class="sub">یه سایت ساده و مدرن که با یه کلیک شروع میشه. دکمه زیر رو بزن ببین چی میشه!</p>
+      <button class="btn" onclick="start()">شروع</button>
+    </div>
+
+    <div id="welcome" class="welcome">
+      <div class="logo">✨</div>
+      <h2>خوش اومدی! 🎉</h2>
+      <p>سایت با موفقیت باز شد. حالا می‌تونی محتواش رو عوض کنی.</p>
+      <p class="counter">تعداد کلیک روی «شروع»: <b id="count">0</b></p>
+      <button class="restart" onclick="reset()">بازگشت</button>
+    </div>
+  </div>
+
+<script>
+  let clicks = 0;
+  function start() {
+    clicks++;
+    document.getElementById("count").textContent = clicks;
+    document.getElementById("home").style.display = "none";
+    document.getElementById("welcome").classList.add("show");
+  }
+  function reset() {
+    document.getElementById("welcome").classList.remove("show");
+    document.getElementById("home").style.display = "block";
+  }
+</script>
+</body>
+</html>
