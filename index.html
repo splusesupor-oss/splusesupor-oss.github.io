@@ -201,8 +201,8 @@
   .send .ray{color:rgba(255,255,255,.85);font-size:20px;font-weight:900}
 
   .err-note{
-    display:none;margin-top:22px;padding:20px 24px;border-radius:20px;background:#FFF1EC;border:2.5px solid #FFD8CB;
-    color:#D6452F;font-size:22px;font-weight:800;text-align:center;line-height:1.7;
+    display:none;margin-top:26px;padding:30px 38px;border-radius:24px;background:#FFF1EC;border:3.5px solid #FFB9A3;
+    color:#C93A24;font-size:27px;font-weight:900;text-align:center;line-height:1.6;
   }
   .err-note.show{display:block}
 
@@ -260,44 +260,39 @@
   .name-modal.open{visibility:visible;opacity:1}
   .name-modal-backdrop{position:absolute;inset:0;background:rgba(32,19,8,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   .name-modal-sheet{
-    position:relative;width:min(560px,100%);padding:40px 34px 30px;
-    border-radius:30px;background:var(--card);
-    border:1px solid var(--card-border);
-    box-shadow:0 30px 70px rgba(60,30,10,.4);
-    transform:translateY(26px) scale(.92);opacity:.6;transition:transform .34s cubic-bezier(.22,1.25,.36,1),opacity .3s ease;
-    display:flex;flex-direction:column;gap:16px;text-align:center;
+    position:relative;width:min(720px,100%);padding:58px 46px 48px;
+    border-radius:34px;background:var(--card);
+    border:1.5px solid var(--card-border);
+    box-shadow:0 36px 85px rgba(60,30,10,.45);
+    transform:translateY(30px) scale(.9);opacity:.6;transition:transform .34s cubic-bezier(.22,1.25,.36,1),opacity .3s ease;
+    display:flex;flex-direction:column;gap:22px;text-align:center;
   }
   .name-modal.open .name-modal-sheet{transform:translateY(0) scale(1);opacity:1}
   .name-modal-sheet.shake{animation:shake .42s ease}
-  .name-modal-sheet h3{font-size:28px;font-weight:900;color:var(--text);line-height:1.7}
-  .name-modal-sheet .hint{font-size:16.5px;color:var(--muted);line-height:1.9;font-weight:500}
+  .name-modal-sheet h3{font-size:34px;font-weight:900;color:var(--text);line-height:1.7}
+  .name-modal-sheet .hint{font-size:19px;color:var(--muted);line-height:1.9;font-weight:600}
   .name-modal-sheet input{
     width:100%;border:1.5px solid var(--input-border);background:var(--input-bg);
-    border-radius:18px;padding:18px 20px;font-family:inherit;font-size:19px;font-weight:700;color:var(--text);
+    border-radius:20px;padding:22px 24px;font-family:inherit;font-size:21px;font-weight:700;color:var(--text);
     outline:none;transition:border-color .2s ease, box-shadow .2s ease;
   }
   .name-modal-sheet input::placeholder{color:#B99C7E;font-weight:400}
   .name-modal-sheet input:focus{border-color:var(--accent);box-shadow:0 0 0 5px rgba(255,122,47,.16)}
-  .name-err{display:none;color:#D6452F;font-size:17px;font-weight:800;line-height:1.7}
+  .name-err{display:none;color:#D6452F;font-size:19px;font-weight:800;line-height:1.7}
   .name-err.show{display:block}
   .name-modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:4px}
   .save-btn{
-    width:100%;border:0;cursor:pointer;font-family:inherit;font-size:24px;font-weight:800;color:#fff;
-    padding:19px 22px;border-radius:999px;background:linear-gradient(180deg,var(--btn-1),var(--btn-2));
+    width:100%;border:0;cursor:pointer;font-family:inherit;font-size:28px;font-weight:800;color:#fff;
+    padding:23px 26px;border-radius:999px;background:linear-gradient(180deg,var(--btn-1),var(--btn-2));
     box-shadow:0 12px 26px var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,.45);
     display:flex;align-items:center;justify-content:center;gap:10px;
     transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
   }
   .save-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
   .save-btn:active{transform:translateY(1px)}
-  .cancel-btn{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;padding:8px}
+  .cancel-btn{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:19px;font-weight:700;cursor:pointer;padding:10px}
   .cancel-btn:hover{color:var(--text)}
 
-  /* ================================================================
-     Responsive mobile fallback — native layout used when the page renders at
-     the real device width (in-app WebViews like Telegram that ignore the
-     viewport meta). Browsers honoring width=1200 keep the fixed desktop layout.
-     ================================================================ */
 </style>
 </head>
 <body>
@@ -442,14 +437,11 @@
 (function(){
   "use strict";
 
-  /* ---------- fit narrow/impatient viewports ----------
-     Wide meta-honoring browsers render the fixed 1200px layout natively (unchanged).
-     A narrow real viewport (in-app WebViews like Telegram that ignore the viewport meta)
-     uses the native responsive mobile CSS below — no scaling needed.
-     A mid-width viewport (>=768px, meta ignored) scales the 1200px layout to fit. */
+  /* ---------- make the fixed 1200px desktop layout fit smaller viewports ----------
+     Browsers that honor width=1200 (regular mobile/desktop) render it natively.
+     WebViews/narrow viewports that ignore the meta scale the 1200px layout to fit. */
   var pageEl = document.getElementById("page");
   var DESKTOP_WIDTH = 1200;
-  var MOBILE_BREAKPOINT = 0;
   function fit(){
     if (!pageEl) return;
     var w = window.innerWidth;
